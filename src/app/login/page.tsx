@@ -1,4 +1,5 @@
 import { Truck } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { LoginForm } from "@/app/login/_components/login-form";
@@ -17,10 +18,19 @@ export default function LoginPage() {
         <CardHeader>
           <CardTitle>Entrar</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-4">
           <Suspense fallback={null}>
             <LoginForm />
           </Suspense>
+          <p className="text-center text-sm text-muted-foreground">
+            Não tem uma conta?{" "}
+            <Link
+              href="/cadastro"
+              className="font-medium text-primary hover:underline"
+            >
+              Criar conta
+            </Link>
+          </p>
         </CardContent>
       </Card>
     </div>
